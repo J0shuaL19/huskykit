@@ -1,0 +1,202 @@
+[
+  {
+    "name": "home",
+    "version": "4.14.1",
+    "passes": 33,
+    "violations": [],
+    "review": [],
+    "overflow": false
+  },
+  {
+    "name": "academic-browse",
+    "version": "4.14.1",
+    "passes": 34,
+    "violations": [],
+    "review": [],
+    "overflow": false
+  },
+  {
+    "name": "academic-list",
+    "version": "4.14.1",
+    "passes": 39,
+    "violations": [],
+    "review": [],
+    "overflow": false
+  },
+  {
+    "name": "academic-detail",
+    "version": "4.14.1",
+    "passes": 29,
+    "violations": [],
+    "review": [],
+    "overflow": false
+  },
+  {
+    "name": "empty",
+    "version": "4.14.1",
+    "passes": 39,
+    "violations": [],
+    "review": [],
+    "overflow": false
+  },
+  {
+    "name": "campus-list",
+    "version": "4.14.1",
+    "passes": 39,
+    "violations": [],
+    "review": [],
+    "overflow": false
+  },
+  {
+    "name": "campus-detail",
+    "version": "4.14.1",
+    "passes": 29,
+    "violations": [],
+    "review": [],
+    "overflow": false
+  },
+  {
+    "name": "login",
+    "version": "4.14.1",
+    "passes": 34,
+    "violations": [],
+    "review": [],
+    "overflow": false
+  },
+  {
+    "name": "register",
+    "version": "4.14.1",
+    "passes": 35,
+    "violations": [],
+    "review": [],
+    "overflow": false
+  },
+  {
+    "name": "academic-form",
+    "version": "4.14.1",
+    "passes": 34,
+    "violations": [],
+    "review": [],
+    "overflow": false
+  },
+  {
+    "name": "academic-mobile-form",
+    "version": "4.14.1",
+    "passes": 34,
+    "violations": [],
+    "review": [],
+    "overflow": false
+  },
+  {
+    "name": "academic-owned",
+    "version": "4.14.1",
+    "passes": 32,
+    "violations": [],
+    "review": [],
+    "overflow": false
+  },
+  {
+    "name": "academic-edit",
+    "version": "4.14.1",
+    "passes": 34,
+    "violations": [],
+    "review": [],
+    "overflow": false
+  },
+  {
+    "name": "academic-delete",
+    "version": "4.14.1",
+    "passes": 16,
+    "violations": [],
+    "review": [],
+    "overflow": false
+  },
+  {
+    "name": "campus-form",
+    "version": "4.14.1",
+    "passes": 34,
+    "violations": [],
+    "review": [],
+    "overflow": false
+  },
+  {
+    "name": "campus-mobile-form",
+    "version": "4.14.1",
+    "passes": 34,
+    "violations": [],
+    "review": [],
+    "overflow": false
+  },
+  {
+    "name": "campus-owned",
+    "version": "4.14.1",
+    "passes": 32,
+    "violations": [],
+    "review": [],
+    "overflow": false
+  },
+  {
+    "name": "campus-edit",
+    "version": "4.14.1",
+    "passes": 34,
+    "violations": [],
+    "review": [],
+    "overflow": false
+  },
+  {
+    "name": "campus-delete",
+    "version": "4.14.1",
+    "passes": 16,
+    "violations": [],
+    "review": [],
+    "overflow": false
+  },
+  {
+    "name": "home-mobile",
+    "version": "4.14.1",
+    "passes": 33,
+    "violations": [],
+    "review": [],
+    "overflow": false
+  },
+  {
+    "name": "academic-mobile",
+    "version": "4.14.1",
+    "passes": 34,
+    "violations": [],
+    "review": [],
+    "overflow": false
+  },
+  {
+    "name": "campus-mobile",
+    "version": "4.14.1",
+    "passes": 34,
+    "violations": [],
+    "review": [],
+    "overflow": false
+  },
+  {
+    "name": "login-mobile",
+    "version": "4.14.1",
+    "passes": 34,
+    "violations": [],
+    "review": [],
+    "overflow": false
+  },
+  {
+    "name": "register-mobile",
+    "version": "4.14.1",
+    "passes": 35,
+    "violations": [],
+    "review": [],
+    "overflow": false
+  },
+  {
+    "name": "missing-mobile",
+    "version": "4.14.1",
+    "passes": 27,
+    "violations": [],
+    "review": [],
+    "overflow": false
+  }
+]

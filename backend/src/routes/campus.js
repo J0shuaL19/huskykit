@@ -27,7 +27,13 @@ function createCampusRouter(collection) {
       const query = {};
       for (const field of FILTER_FIELDS) {
         const value = singleValue(req.query[field]);
-        if (value) query[field] = value;
+        if (!value) continue;
+        if (field === 'neighborhood') {
+          if (value.length > 80)
+            return res.status(400).json({ error: 'Neighborhood must be 80 characters or fewer.' });
+          const safeKeyword = value.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+          query[field] = new RegExp('^' + safeKeyword + '$', 'i');
+        } else query[field] = value;
       }
 
       const keyword = singleValue(req.query.keyword);

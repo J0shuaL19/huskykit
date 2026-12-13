@@ -1,6 +1,6 @@
 # Development and local verification
 
-This is the development handoff for Chunzhang Liu's Academic Experiences and shared authentication. The final team README is intentionally deferred until both sections and submission assets are ready. Its existing disclosure remains unchanged.
+Both sections share Passport authentication, a session store and an Express application. See [local checks](verification.md) for the final iteration.
 
 ## Prerequisites
 

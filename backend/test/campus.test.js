@@ -49,14 +49,15 @@ test('campus read API filters posts and returns details', async () => {
 
   try {
     const list = await fetch(
-      base + '/api/campus-posts?keyword=food.%2A&topic=food&neighborhood=Fenway&budgetLevel=low',
+      base + '/api/campus-posts?keyword=food.%2A&topic=food&neighborhood=fenway&budgetLevel=low',
     );
     assert.equal(list.status, 200);
     const result = await list.json();
     assert.equal(result.total, 1);
     assert.equal(result.posts[0].id, id.toString());
     assert.equal(capturedQuery.topic, 'food');
-    assert.equal(capturedQuery.neighborhood, 'Fenway');
+    assert.equal(capturedQuery.neighborhood.test('Fenway'), true);
+    assert.equal(capturedQuery.neighborhood.test('West Fenway'), false);
     assert.equal(capturedQuery.budgetLevel, 'low');
     assert.equal(capturedQuery.$or[0].title.test('Food.* near campus'), true);
     assert.equal(capturedQuery.$or[0].title.test('Food nearby'), false);

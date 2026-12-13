@@ -1,7 +1,7 @@
 import { Link, NavLink } from 'react-router-dom';
 import { useState } from 'react';
 import { useAuth } from '../../auth/AuthContext';
-import './Navigation.css';
+import styles from './Navigation.module.css';
 
 function Navigation() {
   const { user, loading, error: sessionError, logout } = useAuth();
@@ -19,24 +19,24 @@ function Navigation() {
     }
   }
   return (
-    <header className="site-header">
-      <div className="site-header__inner">
-        <Link className="site-header__brand" to="/">
-          <span className="site-header__brand-mark" aria-hidden="true">
+    <header className={styles['site-header']}>
+      <div className={styles['site-header__inner']}>
+        <Link className={styles['site-header__brand']} to="/">
+          <span className={styles['site-header__brand-mark']} aria-hidden="true">
             H
           </span>
           HuskyKit
         </Link>
-        <nav className="site-header__nav" aria-label="Main navigation">
+        <nav className={styles['site-header__nav']} aria-label="Main navigation">
           <NavLink to="/" end>
             Home
           </NavLink>
-          <NavLink to="/campus">Campus Life</NavLink>
           <NavLink to="/academic">Academic</NavLink>
+          <NavLink to="/campus">Campus Life</NavLink>
           {!loading &&
             (user ? (
               <>
-                <span className="site-header__user">{user.displayName}</span>
+                <span className={styles['site-header__user']}>{user.displayName}</span>
                 <button type="button" disabled={busy} onClick={signOut}>
                   {busy ? 'Logging out...' : 'Log out'}
                 </button>
@@ -50,7 +50,7 @@ function Navigation() {
         </nav>
       </div>
       {(error || sessionError) && (
-        <p className="site-header__error" role="alert">
+        <p className={styles['site-header__error']} role="alert">
           {error || sessionError}
         </p>
       )}

@@ -1,4 +1,4 @@
-# Campus Life Experiences — Design Draft
+# Campus Life Experiences — Design
 
 This document covers Ziyong Liu's Campus Life section of HuskyKit. The Academic Experiences section and shared authentication are separate team work.
 
@@ -23,7 +23,7 @@ Alex lives off campus and wants practical advice about housing, commuting, and a
 3. The detail page shows the complete post and a visible synthetic-data label when applicable. Signed-in owners can access Edit and Delete.
 4. The new/edit form asks for title, topic, neighborhood, budget level, location, body, and tips. It shows validation and save errors near the form.
 
-Authentication and ownership decisions remain with the shared backend authentication implementation. The Campus Life UI will display actions only when the authenticated user is allowed to use them; the backend must enforce the same rule.
+Authentication and ownership decisions remain with the shared backend authentication implementation. The Campus Life UI displays author actions only to the owner. The backend enforces the same rule.
 
 ## Mockups
 

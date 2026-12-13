@@ -1,11 +1,12 @@
 import { useEffect, useState } from 'react';
-import { Link, Navigate, useNavigate, useParams } from 'react-router-dom';
+import { Link, Navigate, useNavigate, useParams, useLocation } from 'react-router-dom';
 import { useAuth } from '../auth/AuthContext';
 import { getCampusPost, saveCampusPost } from '../api/campus';
 import CampusPostForm from '../components/campus/CampusPostForm';
-import './CampusFormPage.css';
+import styles from './CampusFormPage.module.css';
 
 function CampusFormPage() {
+  const { search } = useLocation();
   const { id } = useParams();
   const { user, loading: authLoading } = useAuth();
   const navigate = useNavigate();
@@ -36,7 +37,7 @@ function CampusFormPage() {
 
   if (authLoading)
     return (
-      <p className="page-shell" role="status">
+      <p className={'page-shell'} role="status">
         Checking your session...
       </p>
     );
@@ -48,14 +49,14 @@ function CampusFormPage() {
       />
     );
 
-  const cancelTo = id ? '/campus/' + id : '/campus';
+  const cancelTo = (id ? '/campus/' + id : '/campus') + search;
   async function save(values) {
     const saved = await saveCampusPost(values, id);
-    navigate('/campus/' + saved.id);
+    navigate('/campus/' + saved.id + search);
   }
 
   return (
-    <div className="campus-form-page page-shell">
+    <div className={styles['campus-form-page'] + ' ' + 'page-shell'}>
       <Link to={cancelTo}>← Back to experiences</Link>
       <h1>{id ? 'Edit your experience' : 'Share a Campus Life experience'}</h1>
       {loading ? (

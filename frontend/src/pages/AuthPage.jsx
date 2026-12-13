@@ -2,7 +2,7 @@ import { useState } from 'react';
 import PropTypes from 'prop-types';
 import { Link, Navigate, useSearchParams } from 'react-router-dom';
 import { useAuth } from '../auth/AuthContext';
-import './AuthPage.css';
+import styles from './AuthPage.module.css';
 
 function AuthPage({ mode }) {
   const { user, loading, authenticate } = useAuth();
@@ -30,15 +30,15 @@ function AuthPage({ mode }) {
 
   if (loading)
     return (
-      <p className="page-shell" role="status">
+      <p className={'page-shell'} role="status">
         Checking your session...
       </p>
     );
   if (user) return <Navigate to={destination} replace />;
   return (
-    <div className="auth-page page-shell">
-      <form className="auth-page__form" onSubmit={submit}>
-        <p className="auth-page__eyebrow">HuskyKit community</p>
+    <div className={styles['auth-page'] + ' ' + 'page-shell'}>
+      <form className={styles['auth-page__form']} onSubmit={submit}>
+        <p className={styles['auth-page__eyebrow']}>HuskyKit community</p>
         <h1>{title}</h1>
         <p>Browse freely. Sign in to share and manage your own experiences.</p>
         {registering && (
@@ -74,7 +74,7 @@ function AuthPage({ mode }) {
         </label>
         <small id="password-help">At least 8 characters; at most 72 UTF-8 bytes.</small>
         {error && (
-          <p className="auth-page__error" role="alert">
+          <p className={styles['auth-page__error']} role="alert">
             {error}
           </p>
         )}

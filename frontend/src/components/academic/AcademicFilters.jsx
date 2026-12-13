@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react';
 import PropTypes from 'prop-types';
 import { topics, programs } from '../../academicOptions';
-import './AcademicFilters.css';
+import styles from './AcademicFilters.module.css';
 
 function AcademicFilters({ values, onApply, onClear }) {
   const [draft, setDraft] = useState(values);
@@ -21,17 +21,17 @@ function AcademicFilters({ values, onApply, onClear }) {
 
   return (
     <form
-      className="academic-filters"
+      className={styles['academic-filters']}
       onSubmit={submit}
       aria-label="Filter Academic Experiences posts"
     >
-      <div className="academic-filters__grid">
+      <div className={styles['academic-filters__grid']}>
         <label>
           Keyword
           <input
             type="search"
             name="keyword"
-            placeholder="Search experiences"
+            placeholder="Try group project"
             maxLength="100"
             value={draft.keyword}
             onChange={(event) => update('keyword', event.target.value)}
@@ -77,10 +77,17 @@ function AcademicFilters({ values, onApply, onClear }) {
           />
         </label>
       </div>
-      <div className="academic-filters__actions">
+      <div className={styles['academic-filters__actions']}>
         <button type="submit">Apply filters</button>
-        <button type="button" className="academic-filters__clear" onClick={onClear}>
-          Clear
+        <button
+          type="button"
+          className={styles['academic-filters__clear']}
+          onClick={() => {
+            setDraft(Object.fromEntries(Object.keys(values).map((key) => [key, ''])));
+            onClear();
+          }}
+        >
+          Clear filters
         </button>
       </div>
     </form>

@@ -1,28 +1,28 @@
 import PropTypes from 'prop-types';
 import { Link } from 'react-router-dom';
 import { topicLabel } from '../../academicOptions';
-import './AcademicPostCard.css';
+import styles from './AcademicPostCard.module.css';
 
 function AcademicPostCard({ post, returnQuery }) {
   const updated = post.updatedAt ? new Date(post.updatedAt).toLocaleDateString() : 'Unknown';
   const detailUrl = '/academic/' + post.id + (returnQuery ? '?' + returnQuery : '');
 
   return (
-    <article className="academic-post-card">
-      <div className="academic-post-card__topline">
-        <span className="academic-post-card__topic">{topicLabel(post.topic)}</span>
-        {post.isSynthetic && <span className="academic-post-card__demo">Demo post</span>}
+    <article className={styles['academic-post-card']}>
+      <div className={styles['academic-post-card__topline']}>
+        <span className={styles['academic-post-card__topic']}>{topicLabel(post.topic)}</span>
+        {post.isSynthetic && <span className={styles['academic-post-card__demo']}>Demo post</span>}
       </div>
-      <h2>
+      <h3>
         <Link to={detailUrl}>{post.title}</Link>
-      </h2>
-      <p className="academic-post-card__meta">
+      </h3>
+      <p className={styles['academic-post-card__meta']}>
         {post.program} <span aria-hidden="true">·</span> {post.courseCode || 'General advice'}
       </p>
-      <p className="academic-post-card__preview">{post.body}</p>
-      <div className="academic-post-card__footer">
+      <p className={styles['academic-post-card__preview']}>{post.body}</p>
+      <div className={styles['academic-post-card__footer']}>
         <span>Updated {updated}</span>
-        <Link to={detailUrl}>Read experience →</Link>
+        <span aria-hidden="true">Read experience →</span>
       </div>
     </article>
   );

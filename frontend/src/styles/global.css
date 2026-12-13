@@ -1,36 +1,126 @@
-:root {
-  font-family: Arial, Helvetica, sans-serif;
-  color: #182b49;
-  background: #f6f7f9;
-  font-synthesis: none;
-  text-rendering: optimizeLegibility;
+@font-face {
+  font-family: Bitter;
+  font-weight: 100 900;
+  src: url('/fonts/bitter.woff2') format('woff2');
+  font-display: swap;
 }
-
+@font-face {
+  font-family: 'Source Sans 3';
+  font-weight: 200 900;
+  src: url('/fonts/source-sans-3.woff2') format('woff2');
+  font-display: swap;
+}
+:root {
+  --paper: #faf9f4;
+  --ink: #143539;
+  --teal: #00675e;
+  --tint: #dcefe7;
+  --rule: #ced9d3;
+  --muted: #455e60;
+  --danger: #a62831;
+  --width: min(1140px, calc(100% - 40px));
+  font:
+    1.125rem/1.5 'Source Sans 3',
+    sans-serif;
+  color: var(--ink);
+  background: var(--paper);
+  overflow-wrap: anywhere;
+}
 * {
   box-sizing: border-box;
 }
-
 body {
-  min-width: 320px;
   margin: 0;
 }
-
+main {
+  padding-bottom: 72px;
+}
+.page-shell {
+  width: var(--width);
+  margin: auto;
+}
+h1,
+h2,
+h3 {
+  font-family: Bitter, serif;
+  line-height: 1.17;
+  letter-spacing: -0.025em;
+}
 button,
 input,
+textarea,
 select {
   font: inherit;
+  min-width: 0;
 }
-
 button,
-a {
-  -webkit-tap-highlight-color: transparent;
+.primary,
+.secondary {
+  display: inline-flex;
+  justify-content: center;
+  align-items: center;
+  gap: 10px;
+  font-weight: 700;
+  padding: 12px 20px;
+  border-radius: 8px;
+  border: 1px solid transparent;
+  background: var(--teal);
+  text-decoration: none;
+  color: white;
+  cursor: pointer;
 }
-
-a {
-  color: inherit;
+.secondary {
+  color: var(--ink);
+  border-color: #788e88;
+  background: transparent;
 }
-
+button:hover,
+.primary:hover {
+  background: var(--ink);
+}
+.secondary:hover {
+  background: var(--tint);
+}
+button:disabled {
+  opacity: 0.65;
+  cursor: wait;
+}
+a {
+  color: var(--teal);
+  text-underline-offset: 3px;
+}
+small {
+  font-size: 0.9rem;
+  color: var(--muted);
+  font-weight: 400;
+}
+input::placeholder,
+textarea::placeholder {
+  color: #546d6a;
+}
 :focus-visible {
-  outline: 3px solid #b42333;
-  outline-offset: 3px;
+  outline: 3px solid #1353c1;
+  outline-offset: 4px;
+  box-shadow: 0 0 0 4px white;
+}
+main:focus {
+  outline: none;
+  box-shadow: none;
+}
+.eyebrow {
+  text-transform: uppercase;
+  font-size: 0.79rem;
+  letter-spacing: 0.11em;
+  font-weight: 750;
+  color: var(--teal);
+  margin: 0;
+}
+[role='alert'] {
+  color: var(--danger);
+}
+@media (max-width: 600px) {
+  :root {
+    font-size: 1rem;
+    --width: calc(100% - 32px);
+  }
 }

@@ -9,11 +9,11 @@ HuskyKit is a community website where Northeastern students can share academic a
 
 ## Project status
 
-The Academic Experiences and Campus Life Experiences sections each have their own MongoDB collection, Express CRUD API, and React pages. Passport sessions protect writes and the backend enforces post ownership. The Atlas database contains 1,000 clearly marked synthetic posts in each section. The app is deployed publicly; final submission checks are still pending.
+The Academic Experiences and Campus Life Experiences sections each have their own MongoDB collection, Express CRUD API, and React pages. Passport sessions protect writes and the backend enforces post ownership. Each seed adds 1,000 labeled examples. This branch contains the final design iteration. The public URL below targets the team's deployed version and may lag this branch.
 
 **Live site:** [HuskyKit](https://huskykit.onrender.com/)
 
-## Demo videos
+## Earlier project demos
 
 - [Ziyong Liu's demonstration](https://drive.google.com/file/d/1tsqCS2g-BPfNMZw0CeOi3zPc-2cvw_q_/view?usp=sharing)
 - [Chunzhang Liu's demonstration](https://drive.google.com/file/d/1cMq0b0jM-QbGvDBUrs_roTdzSbpVj66Q/view?usp=sharing)
@@ -21,6 +21,21 @@ The Academic Experiences and Campus Life Experiences sections each have their ow
 ## Project objective
 
 HuskyKit makes advice about courses, studying, housing, commuting, food, and local activities easier to find than in a group chat. Readers can search and filter either section without an account. Students can register, publish their own experiences, and edit or delete only their own posts.
+
+## How to use HuskyKit
+
+1. Browse without signing in. Choose a section or start with Group projects, Study tips, Commuting or Housing.
+2. Enter a keyword and apply filters. Remove a single active filter or clear all. Open a title to read the experience and tips. The back link keeps the search.
+3. Select **Share an experience**. Log in or register, then write a specific title, an experience and a practical suggestion. Avoid private information. Demo posts are fictional.
+4. Open your own post to edit it. Deleting requires confirmation. Press Escape or choose Cancel to keep it.
+
+Use Tab and Shift+Tab to move between controls. The first link skips navigation. Use the arrow keys in select menus and Enter to open links or submit a form. After filtering, focus moves to the results heading.
+
+## Final design and testing
+
+Both sections now have prominent home links. Bitter headings and Source Sans 3 body text distinguish titles from instructions. The locally hosted fonts include their licenses in [frontend/public/fonts](frontend/public/fonts). Teal marks primary actions, gray marks cancellation, and red marks permanent deletion. A blue ring shows keyboard focus. Each visual React component has a scoped CSS module.
+
+The final build adds visible filters, persistent form examples and an accessible confirmation dialog that names the post. See [local verification and reproduction steps](docs/verification.md), [automated results](qa/results.json) and the [thumbnail](docs/screenshots/home-thumbnail.png). The independent usability study requires real participant notes.
 
 ## Screenshot
 
@@ -76,7 +91,7 @@ Start it with `npm start --prefix backend`. Set `MONGODB_URI`, `MONGODB_DB`, `SE
 
 ## AI disclosure
 
-AI assistance was used for the initial repository structure and documentation, synthetic seed script, design draft, mockups, and related tests. Further AI assistance will be disclosed here as the project develops.
+AI assistance contributed to repository setup, implementation, synthetic posts, design drafts, mockups, interface changes, campus illustration, testing, documentation and demonstration materials. The local demo uses synthesized English narration. Automated QA results are separate from the participant study.
 
 ## License
 

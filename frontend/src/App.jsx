@@ -1,4 +1,5 @@
-import { Route, Routes } from 'react-router-dom';
+import { useEffect, useRef } from 'react';
+import { Route, Routes, useLocation } from 'react-router-dom';
 import Navigation from './components/shared/Navigation';
 import HomePage from './pages/HomePage';
 import CampusListPage from './pages/CampusListPage';
@@ -8,13 +9,43 @@ import AcademicListPage from './pages/AcademicListPage';
 import AcademicDetailPage from './pages/AcademicDetailPage';
 import AcademicFormPage from './pages/AcademicFormPage';
 import AuthPage from './pages/AuthPage';
-import './App.css';
+import styles from './App.module.css';
 
 function App() {
+  const { pathname } = useLocation();
+  const main = useRef(null);
+  const previous = useRef(pathname);
+  useEffect(() => {
+    const section = pathname.split('/')[1];
+    const area =
+      {
+        academic: 'Academic Experiences',
+        campus: 'Campus Life',
+        login: 'Log in',
+        register: 'Create an account',
+        '': 'Home',
+      }[section] || 'Page not found';
+    const action = pathname.endsWith('/new')
+      ? 'Share • '
+      : pathname.endsWith('/edit')
+        ? 'Edit • '
+        : pathname.split('/').length > 2
+          ? 'Experience • '
+          : '';
+    document.title = action + area + ' | HuskyKit';
+    if (previous.current !== pathname) {
+      main.current.focus({ preventScroll: true });
+      document.documentElement.scrollTop = 0;
+      previous.current = pathname;
+    }
+  }, [pathname]);
   return (
     <>
+      <a className={styles['skip']} href="#main-content">
+        Skip to content
+      </a>
       <Navigation />
-      <main id="main-content">
+      <main ref={main} tabIndex={-1} id="main-content">
         <Routes>
           <Route path="/" element={<HomePage />} />
           <Route path="/campus" element={<CampusListPage />} />
@@ -30,7 +61,7 @@ function App() {
           <Route
             path="*"
             element={
-              <div className="page-shell">
+              <div className={'page-shell'}>
                 <h1>Page not found</h1>
                 <p>That page does not exist. Use the navigation to return to HuskyKit.</p>
               </div>
