@@ -7,13 +7,38 @@ HuskyKit is a community website where Northeastern students can share academic a
 - Chunzhang Liu — Academic Experiences and shared authentication
 - Ziyong Liu — Campus Life Experiences and shared navigation/home page
 
-## Project status
+## What changed for the CS 5610 final project
 
-The Academic Experiences and Campus Life Experiences sections each have their own MongoDB collection, Express CRUD API, and React pages. Passport sessions protect writes and the backend enforces post ownership. Each seed adds 1,000 labeled examples. This branch contains the final design iteration. The public URL below targets the team's deployed version and may lag this branch.
+We kept the two sections from our [previous release](https://github.com/J0shuaL19/huskykit/tree/45e590f872930c773533ee6874d46aae341b2e38) and redesigned how students find advice, write a post and manage it with a keyboard.
 
-**Live site:** [HuskyKit](https://huskykit.onrender.com/)
+| Area                       | What we changed                                                                                                                                                                                             | See it in the app                                                                                     |
+| -------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------- |
+| Home page                  | The previous page highlighted Campus Life. We put both sections at the top left and added four shortcuts that open a topic with its filter already applied.                                                 | [Home](docs/screenshots/home.png)                                                                     |
+| Search                     | Results now show the applied filters separately from edits in the form. Students can remove one filter or clear all of them. Empty results suggest how to broaden the search.                               | [Filtered list](docs/screenshots/academic-list.png) · [Empty results](docs/screenshots/empty.png)     |
+| Campus Life                | The neighborhood field now matches `fenway` and `Fenway` equally. New demo posts give advice specific to housing, commuting, food or activities.                                                            | [Commuting example](docs/screenshots/campus-detail.png)                                               |
+| Writing a post             | Examples and minimum lengths stay visible while students type. Both forms ask for a concrete tip another student can try.                                                                                   | [Academic form](docs/screenshots/academic-form.png) · [Campus form](docs/screenshots/campus-form.png) |
+| Deletion                   | A native dialog now names the post and warns that deletion is permanent. Focus starts on **Cancel**. Escape closes the dialog and returns focus to **Delete experience**.                                   | [Confirmation dialog](docs/screenshots/academic-delete.png)                                           |
+| Keyboard and mobile access | We added a skip link, page titles, a visible focus ring and focus movement after navigation, filtering and pagination. Cards have one link per post, and lists switch to a single column on narrow screens. | [Mobile view](docs/screenshots/academic-mobile.png) · [Keyboard test](qa/check.cjs)                   |
 
-## Earlier project demos
+### Typography and color
+
+We replaced Arial with **Bitter** for headings and **Source Sans 3** for body text and controls. We host both [fonts and their licenses](frontend/public/fonts) locally. Each visual component has its own CSS Module, and [global styles](frontend/src/styles/global.css) define the shared palette.
+
+Dark ink (`#143539`) on warm white (`#FAF9F4`) keeps the text prominent. Teal (`#00675E`) marks primary actions. In the deletion dialog, a neutral **Cancel** button sits beside a red (`#A62831`) **Delete permanently** button. The labels make the choice clear without relying on color. A blue outline (`#1353C1`) marks keyboard focus.
+
+### Local verification
+
+- **13 backend tests passed** with no skips, including session persistence, CRUD and ownership checks. A fresh local MongoDB database held 1,000 synthetic posts in each collection.
+- **25 browser states** in Chrome returned zero axe-core violations and zero checks requiring manual review. The keyboard tests covered account access, search, pagination and managing posts in both sections.
+- ESLint and Prettier checks passed for the frontend and backend. The production build succeeded with two React Router `use client` warnings.
+
+See the [test instructions and limitations](docs/verification.md) and [axe results](qa/results.json). The automated checks are separate from the six-person usability study. Participant results are still pending.
+
+## Website and earlier demos
+
+The [public website](https://huskykit.onrender.com/) runs the team's deployed version. The screenshots above show this branch running locally. Deployment of the final changes has not yet been verified.
+
+These videos demonstrate the earlier release.
 
 - [Ziyong Liu's demonstration](https://drive.google.com/file/d/1tsqCS2g-BPfNMZw0CeOi3zPc-2cvw_q_/view?usp=sharing)
 - [Chunzhang Liu's demonstration](https://drive.google.com/file/d/1cMq0b0jM-QbGvDBUrs_roTdzSbpVj66Q/view?usp=sharing)
@@ -31,23 +56,19 @@ HuskyKit makes advice about courses, studying, housing, commuting, food, and loc
 
 Use Tab and Shift+Tab to move between controls. The first link skips navigation. Use the arrow keys in select menus and Enter to open links or submit a form. After filtering, focus moves to the results heading.
 
-## Final design and testing
-
-Both sections now have prominent home links. Bitter headings and Source Sans 3 body text distinguish titles from instructions. The locally hosted fonts include their licenses in [frontend/public/fonts](frontend/public/fonts). Teal marks primary actions, gray marks cancellation, and red marks permanent deletion. A blue ring shows keyboard focus. Each visual React component has a scoped CSS module.
-
-The final build adds visible filters, persistent form examples and an accessible confirmation dialog that names the post. See [local verification and reproduction steps](docs/verification.md), [automated results](qa/results.json) and the [thumbnail](docs/screenshots/home-thumbnail.png). The independent usability study requires real participant notes.
-
 ## Screenshot
 
 ![HuskyKit home page](docs/screenshots/home.png)
 
-Additional local screenshots are in [docs/screenshots](docs/screenshots). The [Academic design](docs/academic-design.md) and [Campus Life design](docs/campus-design.md) include user stories and mockups.
+See the [project thumbnail](docs/screenshots/home-thumbnail.png) and [additional screenshots](docs/screenshots). The [Academic design](docs/academic-design.md) and [Campus Life design](docs/campus-design.md) include user stories and mockups.
 
 ## Class link
 
 [CS 5610 Web Development (Online), Fall 2026](https://www.johnalexis.com/classes/webDevelopment_online_fall_2026/)
 
 ## Stack
+
+Academic Experiences and Campus Life each have a MongoDB collection, an Express CRUD API and React pages. Passport sessions protect writes. The server checks ownership before accepting an edit or deletion.
 
 - Frontend: React with Hooks, React Router, Fetch API, PropTypes
 - Backend: Node.js and Express
@@ -59,6 +80,7 @@ Additional local screenshots are in [docs/screenshots](docs/screenshots). The [A
 - `frontend/`: React client, page and component styles, and Vite configuration
 - `backend/`: Express API, database access, authentication, and seed scripts
 - `docs/`: design documents, mockups, and local application screenshots
+- `qa/`: Playwright keyboard tests, axe-core checks and the latest local results
 
 ## Build and run locally
 
