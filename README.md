@@ -1,5 +1,7 @@
 # HuskyKit
 
+**[Watch the final project demo on YouTube](https://youtu.be/XiRxs4cLV_M)** · [Visit HuskyKit](https://huskykit.onrender.com/)
+
 HuskyKit is a community website where Northeastern students can share academic and campus life experiences. Visitors can browse and search posts; registered users can create posts and manage their own posts.
 
 ## Authors
@@ -34,9 +36,7 @@ Dark ink (`#143539`) on warm white (`#FAF9F4`) keeps the text prominent. Teal (`
 
 See the [test instructions and limitations](docs/verification.md) and [axe results](qa/results.json). The automated checks are separate from the six-person usability study. Participant results are still pending.
 
-## Website and earlier demos
-
-The [public website](https://huskykit.onrender.com/) runs the team's deployed version. The screenshots above show this branch running locally. Deployment of the final changes has not yet been verified.
+## Earlier project demos
 
 These videos demonstrate the earlier release.
 
@@ -113,7 +113,7 @@ Start it with `npm start --prefix backend`. Set `MONGODB_URI`, `MONGODB_DB`, `SE
 
 ## AI disclosure
 
-AI assistance contributed to repository setup, implementation, synthetic posts, design drafts, mockups, interface changes, campus illustration, testing, documentation and demonstration materials. The local demo uses synthesized English narration. Automated QA results are separate from the participant study.
+AI assistance contributed to repository setup, implementation, synthetic posts, design drafts, mockups, interface changes, campus illustration, testing, documentation and demonstration materials. Chunzhang Liu recorded the English narration for the final demo. Automated QA results are separate from the participant study.
 
 ## License
 
