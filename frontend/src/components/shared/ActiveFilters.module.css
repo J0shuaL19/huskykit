@@ -1,0 +1,23 @@
+.filters {
+  display: flex;
+  gap: 10px;
+  margin-bottom: 22px;
+  flex-wrap: wrap;
+}
+.filters button {
+  font-size: 1rem;
+  background: var(--tint);
+  color: var(--teal);
+  padding: 7px 14px;
+  border-radius: 24px;
+  overflow-wrap: anywhere;
+  max-width: 100%;
+}
+.filters button:last-child {
+  background: transparent;
+  text-decoration: underline;
+}
+.filters button:hover {
+  background: var(--teal);
+  color: white;
+}

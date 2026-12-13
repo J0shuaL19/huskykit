@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react';
 import PropTypes from 'prop-types';
-import './CampusFilters.css';
+import styles from './CampusFilters.module.css';
 
 function CampusFilters({ values, onApply, onClear }) {
   const [draft, setDraft] = useState(values);
@@ -19,14 +19,18 @@ function CampusFilters({ values, onApply, onClear }) {
   }
 
   return (
-    <form className="campus-filters" onSubmit={submit} aria-label="Filter Campus Life posts">
-      <div className="campus-filters__grid">
+    <form
+      className={styles['campus-filters']}
+      onSubmit={submit}
+      aria-label="Filter Campus Life posts"
+    >
+      <div className={styles['campus-filters__grid']}>
         <label>
           Keyword
           <input
             type="search"
             name="keyword"
-            placeholder="Search experiences"
+            placeholder="Try Fenway"
             maxLength="100"
             value={draft.keyword}
             onChange={(event) => update('keyword', event.target.value)}
@@ -50,6 +54,7 @@ function CampusFilters({ values, onApply, onClear }) {
           Neighborhood
           <input
             type="text"
+            maxLength={80}
             name="neighborhood"
             placeholder="e.g. Fenway"
             value={draft.neighborhood}
@@ -70,10 +75,17 @@ function CampusFilters({ values, onApply, onClear }) {
           </select>
         </label>
       </div>
-      <div className="campus-filters__actions">
+      <div className={styles['campus-filters__actions']}>
         <button type="submit">Apply filters</button>
-        <button type="button" className="campus-filters__clear" onClick={onClear}>
-          Clear
+        <button
+          type="button"
+          className={styles['campus-filters__clear']}
+          onClick={() => {
+            setDraft(Object.fromEntries(Object.keys(values).map((key) => [key, ''])));
+            onClear();
+          }}
+        >
+          Clear filters
         </button>
       </div>
     </form>

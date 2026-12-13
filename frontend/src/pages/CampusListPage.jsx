@@ -1,12 +1,15 @@
-import { useEffect, useState } from 'react';
+import ActiveFilters from '../components/shared/ActiveFilters';
+import { useEffect, useRef, useState } from 'react';
 import { Link, useSearchParams } from 'react-router-dom';
 import { useAuth } from '../auth/AuthContext';
 import { getCampusPosts } from '../api/campus';
 import CampusFilters from '../components/campus/CampusFilters';
 import CampusPostCard from '../components/campus/CampusPostCard';
-import './CampusListPage.css';
+import styles from './CampusListPage.module.css';
 
 function CampusListPage() {
+  const heading = useRef(null);
+  const pending = useRef(false);
   const { user } = useAuth();
   const [searchParams, setSearchParams] = useSearchParams();
   const query = searchParams.toString();
@@ -35,11 +38,20 @@ function CampusListPage() {
     return () => controller.abort();
   }, [query]);
 
+  useEffect(() => {
+    if (!loading && !error && result && pending.current) {
+      pending.current = false;
+      heading.current.focus({ preventScroll: true });
+      heading.current.scrollIntoView({ block: 'start' });
+    }
+  }, [loading, result, error]);
   function applyFilters(filters) {
     const next = new URLSearchParams();
     for (const [key, value] of Object.entries(filters)) {
       if (value.trim()) next.set(key, value.trim());
     }
+    if (next.toString() !== query) pending.current = true;
+    else heading.current.focus();
     setSearchParams(next);
   }
 
@@ -47,56 +59,71 @@ function CampusListPage() {
     const next = new URLSearchParams(searchParams);
     if (page === 1) next.delete('page');
     else next.set('page', String(page));
+    if (next.toString() !== query) pending.current = true;
+    else heading.current.focus();
     setSearchParams(next);
   }
 
   const pageCount = result ? Math.max(1, Math.ceil(result.total / result.pageSize)) : 1;
 
   return (
-    <div className="campus-list page-shell">
-      <div className="campus-list__intro">
-        <p className="campus-list__eyebrow">Explore experiences</p>
+    <div className="page-shell">
+      <div className={styles['campus-list__intro']}>
+        <p className={styles['campus-list__eyebrow']}>Explore experiences</p>
         <h1>Campus Life</h1>
         <p>Find student perspectives on housing, commuting, food, and local activities.</p>
-        <Link className="campus-list__create" to={user ? '/campus/new' : '/login?next=/campus/new'}>
-          Share an experience →
+        <Link
+          className={styles['campus-list__create']}
+          to={user ? '/campus/new' : '/login?next=/campus/new'}
+        >
+          Share an experience
         </Link>
       </div>
       <CampusFilters values={values} onApply={applyFilters} onClear={() => setSearchParams({})} />
 
-      <section className="campus-list__results" aria-labelledby="results-heading">
-        <div className="campus-list__results-heading">
-          <h2 id="results-heading">Experiences</h2>
+      <section className={styles['campus-list__results']} aria-labelledby="results-heading">
+        <div className={styles['campus-list__results-heading']}>
+          <h2 ref={heading} tabIndex={-1} id="results-heading">
+            Experiences
+          </h2>
           {!loading && !error && result && (
             <p aria-live="polite">
               {result.total} {result.total === 1 ? 'post' : 'posts'} found
             </p>
           )}
         </div>
+        <ActiveFilters
+          values={values}
+          onRemove={(key) => applyFilters({ ...values, [key]: '' })}
+          onClear={() => applyFilters({})}
+        />
         {loading && (
-          <p className="campus-list__message" role="status">
+          <p className={styles['campus-list__message']} role="status">
             Loading posts...
           </p>
         )}
         {!loading && error && (
-          <p className="campus-list__message campus-list__message--error" role="alert">
+          <p
+            className={styles['campus-list__message'] + ' ' + styles['campus-list__message--error']}
+            role="alert"
+          >
             {error}
           </p>
         )}
         {!loading && !error && result?.posts.length === 0 && (
-          <p className="campus-list__message">
-            No posts match these filters. Try a broader search.
+          <p className={styles['campus-list__message']}>
+            No posts match these filters. Remove one filter or try a shorter keyword.
           </p>
         )}
         {!loading && !error && result?.posts.length > 0 && (
           <>
-            <div className="campus-list__cards">
+            <div className={styles['campus-list__cards']}>
               {result.posts.map((post) => (
                 <CampusPostCard key={post.id} post={post} returnQuery={query} />
               ))}
             </div>
             {pageCount > 1 && (
-              <nav className="campus-list__pagination" aria-label="Results pages">
+              <nav className={styles['campus-list__pagination']} aria-label="Results pages">
                 <button
                   type="button"
                   disabled={result.page <= 1}

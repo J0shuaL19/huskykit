@@ -6,7 +6,7 @@ Owner: Chunzhang Liu. Team: Chunzhang Liu and Ziyong Liu.
 
 HuskyKit helps Northeastern students find academic and campus life experiences that would otherwise be lost in group chats. The two independent sections use separate MongoDB collections, API endpoints, and React pages. Reading and searching are public; creating, editing, and deleting require a registered account, with edits and deletion limited to the author.
 
-This document covers the Academic section and shared authentication. See [Campus Life design](campus-design.md) for Ziyong Liu's section and mockups. The Campus Life write flow is a planned teammate deliverable, not implemented by this change.
+This document covers the Academic section and shared authentication. See [Campus Life design](campus-design.md) for Ziyong Liu's section and mockups.
 
 ## Personas
 

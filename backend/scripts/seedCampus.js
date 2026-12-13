@@ -15,6 +15,28 @@ const NEIGHBORHOODS = [
 ];
 const BUDGET_LEVELS = ['low', 'medium', 'high'];
 
+const suggestions = {
+  housing: [
+    'Comparing rentals',
+    'I compared the full cost of two apartments after including utilities and laundry.',
+    'Ask which bills are included before comparing monthly totals.',
+  ],
+  commuting: [
+    'Planning a commute',
+    'I tested my commute at the time of my first class. The transfer added more time than the walk.',
+    'Check the return trip after evening classes and plan a backup route.',
+  ],
+  food: [
+    'Finding lunch between classes',
+    'I timed the line and the walk back to class before making this my regular lunch stop.',
+    'Compare the full meal price and check opening hours before leaving campus.',
+  ],
+  activities: [
+    'Making time for local events',
+    'Our group checked the last train home before signing up for an evening event.',
+    'Confirm registration and choose a meeting spot before you go.',
+  ],
+};
 function buildCampusPosts(count = 1000) {
   return Array.from({ length: count }, (_, index) => {
     const topic = TOPICS[index % TOPICS.length];
@@ -23,18 +45,19 @@ function buildCampusPosts(count = 1000) {
       BUDGET_LEVELS[
         Math.floor(index / (TOPICS.length * NEIGHBORHOODS.length)) % BUDGET_LEVELS.length
       ];
+    const [title, body, tips] = suggestions[topic];
     const date = new Date(Date.UTC(2026, 0, 1 + (index % 180)));
 
     return {
       seedKey: 'campus-v1-' + String(index + 1).padStart(4, '0'),
       isSynthetic: true,
-      title: topic + ' in ' + neighborhood + ': demo note ' + (index + 1),
+      title: title + ' in ' + neighborhood + ' — demo ' + (index + 1),
       topic,
       neighborhood,
       budgetLevel,
       location: neighborhood + ', Boston area',
-      body: 'Synthetic example for browsing and testing HuskyKit. This is not a verified student experience.',
-      tips: 'Check current prices, routes, and availability before making plans.',
+      body,
+      tips,
       author: 'HuskyKit Demo',
       createdAt: date,
       updatedAt: date,

@@ -1,0 +1,31 @@
+.modal {
+  max-width: min(440px, 92vw);
+  color: var(--ink);
+  padding: 30px;
+  border: 0;
+  border-radius: 16px;
+  overflow-wrap: anywhere;
+}
+.modal::backdrop {
+  background: #062725aa;
+}
+.modal div {
+  display: flex;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin-top: 24px;
+}
+.trigger {
+  background: white;
+  border: 1px solid currentColor;
+  color: var(--danger);
+}
+.modal button:first-child {
+  background: #ebefef;
+  color: var(--ink);
+}
+.modal button:last-child,
+.trigger:hover {
+  background: var(--danger);
+  color: white;
+}

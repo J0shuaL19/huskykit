@@ -1,27 +1,27 @@
 import PropTypes from 'prop-types';
 import { Link } from 'react-router-dom';
-import './CampusPostCard.css';
+import styles from './CampusPostCard.module.css';
 
 function CampusPostCard({ post, returnQuery }) {
   const updated = post.updatedAt ? new Date(post.updatedAt).toLocaleDateString() : 'Unknown';
   const detailUrl = '/campus/' + post.id + (returnQuery ? '?' + returnQuery : '');
 
   return (
-    <article className="campus-post-card">
-      <div className="campus-post-card__topline">
-        <span className="campus-post-card__topic">{post.topic}</span>
-        {post.isSynthetic && <span className="campus-post-card__demo">Demo post</span>}
+    <article className={styles['campus-post-card']}>
+      <div className={styles['campus-post-card__topline']}>
+        <span className={styles['campus-post-card__topic']}>{post.topic}</span>
+        {post.isSynthetic && <span className={styles['campus-post-card__demo']}>Demo post</span>}
       </div>
-      <h2>
+      <h3>
         <Link to={detailUrl}>{post.title}</Link>
-      </h2>
-      <p className="campus-post-card__meta">
+      </h3>
+      <p className={styles['campus-post-card__meta']}>
         {post.neighborhood} <span aria-hidden="true">·</span> {post.budgetLevel} budget
       </p>
-      <p className="campus-post-card__preview">{post.body}</p>
-      <div className="campus-post-card__footer">
+      <p className={styles['campus-post-card__preview']}>{post.body}</p>
+      <div className={styles['campus-post-card__footer']}>
         <span>Updated {updated}</span>
-        <Link to={detailUrl}>Read experience →</Link>
+        <span aria-hidden="true">Read experience →</span>
       </div>
     </article>
   );

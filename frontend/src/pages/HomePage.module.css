@@ -1,0 +1,140 @@
+.hero {
+  display: grid;
+  grid-template-columns: 1.13fr 1fr;
+  align-items: center;
+  gap: 16px;
+  padding: 48px 0 38px;
+}
+.hero h1 {
+  font-size: clamp(2.15rem, 4.5vw, 3.35rem);
+  letter-spacing: -0.028em;
+  margin: 18px 0;
+  line-height: 1.09;
+  font-weight: 750;
+}
+.hero em {
+  color: var(--teal);
+  font-style: normal;
+}
+.hero p:nth-of-type(2) {
+  color: var(--muted);
+  max-width: 43ch;
+  margin: 18px 0 27px;
+  font-size: 1.16rem;
+}
+.hero img {
+  width: 100%;
+  height: auto;
+}
+.actions {
+  display: flex;
+  gap: 14px;
+  flex-wrap: wrap;
+}
+.topics,
+.guide {
+  padding: 28px 0 38px;
+  border-top: 1px solid var(--rule);
+}
+.topics h2,
+.guide h2 {
+  font-size: 1.55rem;
+  margin: 0 0 22px;
+}
+.topics div {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 16px;
+}
+.topics a {
+  padding: 22px 18px;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  text-decoration: none;
+  font-weight: 700;
+  color: var(--ink);
+  background: white;
+  border-radius: 12px;
+  border: 1px solid var(--rule);
+  font-size: 1.08rem;
+}
+.topics a:hover {
+  border-color: var(--teal);
+  background: var(--tint);
+}
+.topics svg {
+  stroke: var(--teal);
+  stroke-width: 1.7;
+  stroke-linejoin: round;
+  fill: none;
+  width: 30px;
+  flex-shrink: 0;
+}
+.topics span {
+  margin-left: auto;
+  color: var(--teal);
+}
+.guide ol {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 40px;
+  padding-left: 1.15rem;
+  color: var(--muted);
+}
+.guide li::marker {
+  color: var(--teal);
+  font-weight: 800;
+}
+.guide strong {
+  display: block;
+  color: var(--ink);
+  margin-bottom: 6px;
+}
+@media (max-width: 960px) {
+  .hero {
+    padding-top: 36px;
+  }
+  .topics div {
+    grid-template-columns: 1fr 1fr;
+  }
+  .guide ol {
+    gap: 24px;
+  }
+}
+@media (max-width: 760px) {
+  .hero,
+  .guide ol {
+    grid-template-columns: 1fr;
+  }
+  .hero img {
+    max-width: 420px;
+    margin: auto;
+  }
+  .hero h1 {
+    font-size: clamp(1.8rem, 8.6vw, 3rem);
+  }
+  .actions a {
+    flex: 1 1 auto;
+    padding: 10px 12px;
+  }
+  .topics a {
+    font-size: 1rem;
+    padding: 14px 10px;
+    gap: 7px;
+  }
+  .topics svg {
+    width: 22px;
+  }
+  .topics div {
+    gap: 10px;
+  }
+}
+@media (max-width: 480px) {
+  .topics div {
+    grid-template-columns: 1fr;
+  }
+  .hero img {
+    width: 80%;
+  }
+}

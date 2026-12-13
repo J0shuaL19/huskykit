@@ -1,7 +1,7 @@
 import { useState } from 'react';
 import PropTypes from 'prop-types';
 import { Link } from 'react-router-dom';
-import './CampusPostForm.css';
+import styles from './CampusPostForm.module.css';
 
 function CampusPostForm({ initialPost, onSave, cancelTo }) {
   const [values, setValues] = useState({
@@ -30,16 +30,20 @@ function CampusPostForm({ initialPost, onSave, cancelTo }) {
   }
 
   return (
-    <form className="campus-post-form" onSubmit={submit}>
+    <form className={styles['campus-post-form']} onSubmit={submit}>
       <p>
         Share your own experience. Required fields are marked *. Do not include private student
         information.
       </p>
       <fieldset disabled={busy}>
-        <legend className="campus-post-form__legend">Experience details</legend>
+        <legend className={styles['campus-post-form__legend']}>Experience details</legend>
         <label>
           Title *
+          <small aria-hidden="true" id="title-help">
+            Example — Getting to an early class from Fenway. Use at least 5 characters.
+          </small>
           <input
+            aria-describedby="title-help"
             name="title"
             value={values.title}
             onChange={update}
@@ -49,7 +53,7 @@ function CampusPostForm({ initialPost, onSave, cancelTo }) {
             placeholder="A clear title for your experience"
           />
         </label>
-        <div className="campus-post-form__row">
+        <div className={styles['campus-post-form__row']}>
           <label>
             Topic *
             <select name="topic" value={values.topic} onChange={update} required>
@@ -96,7 +100,12 @@ function CampusPostForm({ initialPost, onSave, cancelTo }) {
         </label>
         <label>
           Your experience *
+          <small aria-hidden="true" id="body-help">
+            Example — I walked the route at 8 a.m. and timed the transfer. Use at least 20
+            characters.
+          </small>
           <textarea
+            aria-describedby="body-help"
             name="body"
             value={values.body}
             onChange={update}
@@ -109,7 +118,11 @@ function CampusPostForm({ initialPost, onSave, cancelTo }) {
         </label>
         <label>
           Practical tips *
+          <small aria-hidden="true" id="tips-help">
+            Suggest one step a classmate can try. Use at least 5 characters.
+          </small>
           <textarea
+            aria-describedby="tips-help"
             name="tips"
             value={values.tips}
             onChange={update}
@@ -122,11 +135,11 @@ function CampusPostForm({ initialPost, onSave, cancelTo }) {
         </label>
       </fieldset>
       {error && (
-        <p className="campus-post-form__error" role="alert">
+        <p className={styles['campus-post-form__error']} role="alert">
           {error}
         </p>
       )}
-      <div className="campus-post-form__actions">
+      <div className={styles['campus-post-form__actions']}>
         <button type="submit" disabled={busy}>
           {busy ? 'Saving...' : initialPost ? 'Save changes' : 'Publish experience'}
         </button>

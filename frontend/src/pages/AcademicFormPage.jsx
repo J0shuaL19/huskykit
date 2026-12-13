@@ -1,11 +1,12 @@
 import { useEffect, useState } from 'react';
-import { Link, Navigate, useNavigate, useParams } from 'react-router-dom';
+import { Link, Navigate, useNavigate, useParams, useLocation } from 'react-router-dom';
 import { useAuth } from '../auth/AuthContext';
 import { getAcademicPost, saveAcademicPost } from '../api/academic';
 import AcademicPostForm from '../components/academic/AcademicPostForm';
-import './AcademicFormPage.css';
+import styles from './AcademicFormPage.module.css';
 
 function AcademicFormPage() {
+  const { search } = useLocation();
   const { id } = useParams();
   const { user, loading: authLoading } = useAuth();
   const navigate = useNavigate();
@@ -35,7 +36,7 @@ function AcademicFormPage() {
 
   if (authLoading)
     return (
-      <p className="page-shell" role="status">
+      <p className={'page-shell'} role="status">
         Checking your session...
       </p>
     );
@@ -46,13 +47,13 @@ function AcademicFormPage() {
         replace
       />
     );
-  const cancelTo = id ? '/academic/' + id : '/academic';
+  const cancelTo = (id ? '/academic/' + id : '/academic') + search;
   async function save(values) {
     const saved = await saveAcademicPost(values, id);
-    navigate('/academic/' + saved.id);
+    navigate('/academic/' + saved.id + search);
   }
   return (
-    <div className="academic-form-page page-shell">
+    <div className={styles['academic-form-page'] + ' ' + 'page-shell'}>
       <Link to={cancelTo}>← Back to experiences</Link>
       <h1>{id ? 'Edit your experience' : 'Share an academic experience'}</h1>
       {loading ? (
