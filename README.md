@@ -1,6 +1,6 @@
 # HuskyKit
 
-**[Watch the final project demo on YouTube](https://youtu.be/XiRxs4cLV_M)** · [Visit HuskyKit](https://huskykit.onrender.com/)
+**[Watch the final project demo on YouTube](https://youtu.be/XiRxs4cLV_M)** · [View the final presentation](https://docs.google.com/presentation/d/1pnV9FqCwspd3JNVP-jinsEBYpfOXWr_SdzIbWG-5Opw/edit?usp=sharing) · [Visit HuskyKit](https://huskykit.onrender.com/)
 
 HuskyKit is a community website where Northeastern students can share academic and campus life experiences. Visitors can browse and search posts; registered users can create posts and manage their own posts.
 
