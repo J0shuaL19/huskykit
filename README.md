@@ -113,7 +113,7 @@ Start it with `npm start --prefix backend`. Set `MONGODB_URI`, `MONGODB_DB`, `SE
 
 ## AI disclosure
 
-AI assistance contributed to repository setup, implementation, synthetic posts, design drafts, mockups, interface changes, campus illustration, testing, documentation and demonstration materials. Chunzhang Liu recorded the English narration for the final demo. Automated QA results are separate from the participant study.
+AI assistance contributed to repository readme, documentation and demonstration materials.
 
 ## License
 
