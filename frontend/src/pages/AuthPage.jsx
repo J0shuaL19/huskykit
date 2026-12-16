@@ -59,7 +59,7 @@ function AuthPage({ mode }) {
             aria-describedby="username-help"
           />
         </label>
-        <small id="username-help">3–30 letters, numbers, or underscores.</small>
+        <small id="username-help">3–30 letters, numbers, or underscores.</small> // Appreciate the clear field requirements here
         <label>
           Password
           <input
@@ -72,7 +72,7 @@ function AuthPage({ mode }) {
             aria-describedby="password-help"
           />
         </label>
-        <small id="password-help">At least 8 characters; at most 72 UTF-8 bytes.</small>
+        <small id="password-help">At least 8 characters; at most 72 UTF-8 bytes.</small> // Suggest using more universally understood character desciptors, will the average user know what a utf character is?
         {error && (
           <p className={styles['auth-page__error']} role="alert">
             {error}
