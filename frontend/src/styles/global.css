@@ -10,7 +10,7 @@
   src: url('/fonts/source-sans-3.woff2') format('woff2');
   font-display: swap;
 }
-:root {
+:root { /* Design Comment: This is an visually appealing color scheme, but feels like a bit of a missed opportunity not using Northeastern colors? */
   --paper: #faf9f4;
   --ink: #143539;
   --teal: #00675e;
