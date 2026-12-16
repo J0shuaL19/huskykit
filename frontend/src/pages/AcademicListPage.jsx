@@ -84,7 +84,7 @@ function AcademicListPage() {
       </div>
       <AcademicFilters values={values} onApply={applyFilters} onClear={() => setSearchParams({})} />
 
-      <section className={styles['academic-list__results']} aria-labelledby="results-heading">
+      <section className={styles['academic-list__results']} aria-labelledby="results-heading"> // I like the way the filtering is laid out in the header, very clear and intuitive
         <div className={styles['academic-list__results-heading']}>
           <h2 ref={heading} tabIndex={-1} id="results-heading">
             Experiences

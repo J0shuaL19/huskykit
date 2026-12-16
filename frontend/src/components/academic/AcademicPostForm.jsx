@@ -61,7 +61,7 @@ function AcademicPostForm({ initialPost, onSave, cancelTo }) {
           <label>
             Program *
             <select name="program" value={values.program} onChange={update} required>
-              <option value="">Choose a program</option>
+              <option value="">Choose a program</option> // To make this appealing to a broader range of students, maybe you could change this to college rather than program? The level specificity provided by course kind of confounds the usefulness of a program level filter?
               {programs.map((program) => (
                 <option key={program}>{program}</option>
               ))}
